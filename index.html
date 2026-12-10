@@ -28,13 +28,13 @@ a{color:inherit}
 .band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:16px;min-height:58px}
-nav b{font-family:Sora,sans-serif;font-weight:700;font-size:18px;margin-right:auto;white-space:nowrap}
+nav b{flex:none;font-family:Sora,sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
 nav b span{color:var(--cob)}
-.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
 .links a{flex:none;text-decoration:none;padding:10px 12px;font-weight:500;font-size:15px;border-radius:999px;transition:background .25s,color .25s}
 .links a:hover{background:var(--blush)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
-@media(max-width:720px){nav .wrap{flex-wrap:wrap;gap:0}nav b{padding-top:10px}.links{width:100%;margin-inline:-12px}}
+@media(max-width:1180px){nav .wrap{flex-wrap:wrap;gap:0 16px;padding-top:8px}.links{flex:0 0 calc(100% + 24px);margin:2px -12px 0;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
 /* hero */
 .hero{padding-bottom:clamp(36px,5vw,72px)}
 .edu{padding-top:clamp(12px,2vw,24px)}
@@ -179,8 +179,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:600px){.hl{grid-template-columns:minmax(0,1fr)}}
 /* motion layer, inspired by agency portfolio sites */
 .prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--sagei),var(--cob));transform-origin:0 50%;transform:scaleX(0);z-index:10}
-.clock{font-size:14px;color:var(--grey);white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:720px){.clock{display:none}}
+.clock{flex:none;font-size:14px;color:var(--grey);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:380px){.clock{display:none}}
 h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .ln>span{display:inline-block;animation:up 1s cubic-bezier(.16,1,.3,1) backwards}
 h1 .ln:nth-child(2)>span{animation-delay:.12s}
