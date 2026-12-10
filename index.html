@@ -155,12 +155,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:420px){.e{grid-template-columns:minmax(0,1fr)}.e .sc{grid-row:auto;grid-column:1;text-align:left;margin-top:8px}}
 .phone{display:block;font:600 clamp(18px,2.6vw,26px)/1.2 Sora,sans-serif;color:#fff;text-decoration:none;margin:-10px 0 24px;white-space:nowrap}
 /* soft cursor */
-.cur,.ring{position:fixed;top:0;left:0;pointer-events:none;z-index:50;border-radius:50%;opacity:0;mix-blend-mode:difference;background:#fff;transition:opacity .3s}
-.cur{width:6px;height:6px;margin:-3px 0 0 -3px;display:none}
-.ring{width:26px;height:26px;margin:-13px 0 0 -13px;transition:opacity .3s,width .45s cubic-bezier(.16,1,.3,1),height .45s cubic-bezier(.16,1,.3,1),margin .45s cubic-bezier(.16,1,.3,1)}
-.ring.big{width:78px;height:78px;margin:-39px 0 0 -39px}
-.ring.down{width:18px;height:18px;margin:-9px 0 0 -9px}
-.has-cur .ring{opacity:1}
+.cur,.ring{position:fixed;top:0;left:0;pointer-events:none;z-index:50;border-radius:50%;opacity:0;mix-blend-mode:difference;transition:opacity .3s}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff}
+.ring{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.85);transition:opacity .3s,width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1),background .35s}
+.ring.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(255,255,255,.22)}
+.ring.down{width:30px;height:30px;margin:-15px 0 0 -15px}
+.has-cur .cur,.has-cur .ring{opacity:1}
 .has-cur,.has-cur a,.has-cur button{cursor:none}
 .certs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .certs b{font-weight:600;margin-right:4px}
@@ -398,7 +398,7 @@ tick();const clockTimer=setInterval(tick,30000);
 const cur=document.getElementById('cur'),ring=document.getElementById('ring');
 if(matchMedia('(hover: hover) and (pointer: fine)').matches&&!still){
  let mx=-100,my=-100,rx=-100,ry=-100,live=false,raf=0;
- const loop=()=>{rx+=(mx-rx)*0.16;ry+=(my-ry)*0.16;cur.style.transform=`translate(${mx}px,${my}px)`;ring.style.transform=`translate(${rx.toFixed(1)}px,${ry.toFixed(1)}px)`;raf=(Math.abs(mx-rx)+Math.abs(my-ry)>0.2)?requestAnimationFrame(loop):0;};
+ const loop=()=>{rx+=(mx-rx)*0.14;ry+=(my-ry)*0.14;cur.style.transform=`translate(${mx}px,${my}px)`;ring.style.transform=`translate(${rx.toFixed(1)}px,${ry.toFixed(1)}px)`;raf=(Math.abs(mx-rx)+Math.abs(my-ry)>0.2)?requestAnimationFrame(loop):0;};
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(!live){live=true;rx=mx;ry=my;root.classList.add('has-cur');}if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
  document.addEventListener('pointerleave',()=>root.classList.remove('has-cur'));
  document.addEventListener('pointerenter',()=>{if(live)root.classList.add('has-cur');});
