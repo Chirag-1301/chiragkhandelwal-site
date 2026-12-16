@@ -38,7 +38,6 @@ body {
     Arial,
     sans-serif;
 }
-body:before,
 header:before,
 header:after {
   content: "";
@@ -46,14 +45,6 @@ header:after {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-}
-body:before {
-  position: fixed;
-  background: radial-gradient(
-    450px at var(--x) var(--y),
-    var(--wash),
-    transparent
-  );
 }
 header {
   position: relative;
@@ -77,9 +68,7 @@ header:after {
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image:
-    radial-gradient(ellipse 55% 64% at 76% 45%, #0009, transparent),
-    radial-gradient(170px at var(--x, 80%) var(--y, 30%), black, transparent);
+  mask-image: radial-gradient(ellipse 55% 64% at 76% 45%, #0009, transparent);
 }
 .wrap {
   width: min(86%, 1140px);
@@ -102,8 +91,7 @@ nav .wrap,
 footer .wrap,
 .filters,
 .location,
-.hi,
-form {
+.hi {
   display: flex;
   align-items: center;
 }
@@ -117,8 +105,7 @@ button {
   cursor: pointer;
   transition: 0.22s;
 }
-button,
-input {
+button {
   font: inherit;
   background: none;
   border: none;
@@ -197,7 +184,6 @@ svg {
 #more svg {
   width: 14px;
 }
-#find,
 #theme,
 .heart {
   width: 37px;
@@ -594,7 +580,6 @@ ul {
 footer {
   padding: 32px 0;
 }
-dialog,
 #menu {
   background: var(--bg);
   color: inherit;
@@ -610,8 +595,7 @@ dialog,
   width: 200px;
   transform-origin: var(--origin) top;
 }
-#menu:popover-open,
-dialog[open] {
+#menu:popover-open {
   animation: expand 0.22s;
 }
 @keyframes expand {
@@ -620,32 +604,11 @@ dialog[open] {
     transform: scale(0.81);
   }
 }
-dialog {
-  width: min(540px, 92%);
-  margin: 15vh auto;
-  max-height: 70dvh;
-}
-dialog::backdrop {
-  background: #030719aa;
-  backdrop-filter: blur(6px);
-}
-form {
-  padding: 10px;
-  gap: 12px;
-}
-input {
-  flex: 1;
-}
-form button {
-  font-size: 24px;
-}
-#results a,
 #menu a {
   display: block;
   padding: 9px;
   border-radius: 9px;
 }
-#results a:hover,
 #menu a:hover {
   background: var(--wash);
 }
@@ -944,4 +907,102 @@ nav:after {
 .ls i {
   display: block;
   margin: 4px 0;
+}
+
+.cur,
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 50;
+  border-radius: 50%;
+  opacity: 0;
+  mix-blend-mode: difference;
+  transition: opacity 0.3s;
+}
+.cur {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #fff;
+}
+.ring {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  transition:
+    opacity 0.3s,
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    margin 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.35s;
+}
+.ring.big {
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.ring.down {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+}
+.has-cur .cur,
+.has-cur .ring {
+  opacity: 1;
+}
+.has-cur,
+.has-cur a,
+.has-cur button {
+  cursor: none;
+}
+
+/* The native popover is above the custom pointer in the browser's top layer. */
+.has-cur #menu {
+  cursor: auto;
+}
+.has-cur #menu a {
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pl,
+  .a,
+  .tile,
+  .case {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  .links a:hover {
+    background: var(--wash);
+    border-radius: 30px;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -10px var(--blue);
+  }
+  .tile:hover,
+  .pl:hover,
+  .a:hover {
+    transform: translateY(-4px);
+  }
+  .tile:hover {
+    background: color-mix(in srgb, var(--bg), var(--blue) 14%);
+  }
+  .case:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -28px var(--ink);
+  }
+  .ct h2 a {
+    background: linear-gradient(currentColor, currentColor) bottom left/0 4px
+      no-repeat;
+  }
+  .ct h2 a:hover {
+    background-size: 100% 4px;
+  }
 }

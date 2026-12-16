@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body id="home">
+    <div class="cur" id="cur" aria-hidden="true"></div>
+    <div class="ring" id="ring" aria-hidden="true"></div>
     <nav aria-label="Sections">
       <div class="wrap">
         <a href="#home" class="logo" aria-label="CK. Chirag Khandelwal home"
@@ -37,12 +39,6 @@
           ><a href="#beyond">Beyond work</a><a href="#contact">Contact</a>
         </div>
         <div class="actions">
-          <button id="find" aria-label="Search portfolio">
-            <svg viewBox="0 0 24 24">
-              <circle cx="10" cy="10" r="7" />
-              <path d="m15 15 6 6" />
-            </svg>
-          </button>
           <button id="theme" aria-label="Light theme">
             <svg viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="4" />
@@ -58,32 +54,17 @@
         </div>
       </div>
     </nav>
-    <dialog aria-label="Search portfolio">
-      <form method="dialog">
-        <input
-          type="search"
-          aria-label="Search portfolio"
-          placeholder="Search skills, metrics, case studies…"
-          autofocus
-        /><button aria-label="Close">×</button>
-      </form>
-      <div id="results"></div>
-    </dialog>
     <main>
       <header>
         <div class="wrap intro">
           <div>
-            <span class="hi">Product strategy · IIM Bangalore</span>
+            <span class="hi">MBA candidate · IIM Bangalore</span>
             <h1>Chirag<br /><span>Khandelwal</span></h1>
-            <p class="rise d3">
-              Engineer turned product strategist.
-              <strong>46 months at Dell Technologies</strong> building
-              automation and AI on Microsoft 365, now an
-              <strong>MBA candidate at IIM Bangalore</strong> with a
-              Pre-Placement Offer from <strong>Cocoblu Retail</strong> in Quick
-              Commerce product strategy.
+            <p>
+              Engineer turned product strategist. I built automation and AI at
+              <strong>Dell Technologies</strong> and worked on quick commerce at
+              <strong>Cocoblu Retail</strong>.
             </p>
-
             <div class="btns">
               <a class="btn f" href="#cases">See my work <span>→</span></a
               ><a class="btn" href="#contact"
@@ -195,8 +176,8 @@
               <span class="when">Apr to May 2026</span>
               <h3>Cocoblu Retail</h3>
               <p>
-                Vendor Manager Intern, Amazon Now. Converted to a Pre-Placement
-                Offer.
+                Vendor Manager Intern, Amazon Now. Received a Pre-Placement
+                Offer in Quick Commerce product strategy.
               </p>
             </div>
             <div class="hl" id="hl-c"></div>
@@ -206,7 +187,8 @@
               <span class="when">Aug 2021 to Jun 2025</span>
               <h3>Dell Technologies</h3>
               <p>
-                Software Engineer II. Worked as PM, developer, consultant and
+                Software Engineer II. Spent 46 months building automation and AI
+                on Microsoft 365. Worked as PM, developer, consultant and
                 trainer across 10+ BUs and 20+ teams.
               </p>
             </div>

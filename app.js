@@ -568,92 +568,66 @@ clearSaved.onpointerup =
 clearSaved.onclick = (e) => {
   if (!e.detail && confirm("Clear saved case studies?")) resetSaved();
 };
-const dialog = $("dialog"),
-  input = $("input");
-const entries = all("section").map((section) => ({
-  name: section.querySelector("h2").textContent,
-  hash: "#" + section.id,
-  text:
-    section.textContent +
-    (section.id === "impact" ? JSON.stringify(stats) : ""),
-}));
-entries.push(
-  ...cases.map((c, i) => ({
-    name: c.h,
-    hash: "#case-" + i,
-    text: Object.values(c).join(" "),
-  })),
+
+// Match the original pointer's size and easing. Stop the loop once the ring settles.
+const dot = $("#cur"),
+  ring = $("#ring");
+const mouseEnabled = matchMedia(
+  "(hover: hover) and (pointer: fine) and (forced-colors: none)",
 );
-input.oninput = () => {
-  const hits = entries.filter((entry) =>
-    entry.text.toLowerCase().includes(input.value.trim().toLowerCase()),
+let x, y, rx, ry, frame;
+function hidePointer() {
+  root.classList.remove("has-cur");
+  ring.classList.remove("down", "big");
+  cancelAnimationFrame(frame);
+  frame = 0;
+}
+function follow() {
+  rx += (x - rx) * 0.14;
+  ry += (y - ry) * 0.14;
+  ring.style.transform = `translate(${rx}px,${ry}px)`;
+  frame =
+    Math.abs(x - rx) + Math.abs(y - ry) > 0.2
+      ? requestAnimationFrame(follow)
+      : 0;
+}
+function point(event) {
+  if (
+    event.pointerType !== "mouse" ||
+    reduced.matches ||
+    !mouseEnabled.matches ||
+    event.target.closest("#menu")
+  ) {
+    hidePointer();
+    return;
+  }
+  x = event.clientX;
+  y = event.clientY;
+  if (!root.classList.contains("has-cur")) {
+    rx = x;
+    ry = y;
+    root.classList.add("has-cur");
+  }
+  dot.style.transform = `translate(${x}px,${y}px)`;
+  ring.classList.toggle(
+    "big",
+    !!event.target.closest("a,button,.tile,.case,.a,.pl"),
   );
-  $("#results").innerHTML =
-    hits
-      .map((entry) => `<a href="${entry.hash}">${esc(entry.name)}</a>`)
-      .join("") || "No results";
-};
-$("#find").onclick = () => {
-  input.value = "";
-  input.oninput();
-  dialog.showModal();
-};
-$("#results").onclick = (e) => {
-  if (e.target.closest("a")) {
-    filters[0].click();
-    dialog.close();
-  }
-};
-input.onkeydown = (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    $("#results a")?.click();
-  }
-};
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
-};
-addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-    e.preventDefault();
-    $("#find").click();
-  }
+  if (!frame) frame = requestAnimationFrame(follow);
+}
+document.addEventListener("pointermove", point, { passive: true });
+document.addEventListener("pointerover", point);
+document.addEventListener("pointerleave", hidePointer);
+window.addEventListener("blur", hidePointer);
+reduced.addEventListener("change", hidePointer);
+mouseEnabled.addEventListener("change", hidePointer);
+window.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse") ring.classList.add("down");
+  else hidePointer();
 });
-addEventListener(
-  "pointermove",
-  (e) => {
-    if (reduced.matches || e.pointerType !== "mouse") return;
-    root.style.setProperty("--x", e.clientX + "px");
-    root.style.setProperty("--y", e.clientY + "px");
-  },
-  { passive: true },
-);
-all(".btn,.tile,.case").forEach((el) => {
-  let last, timer;
-  el.onpointermove = (e) => {
-    if (reduced.matches || e.pointerType !== "mouse") return;
-    const r = el.getBoundingClientRect(),
-      x = e.clientX - r.left - r.width / 2,
-      y = e.clientY - r.top - r.height / 2;
-    if (el.matches(".btn"))
-      el.style.transform = `translate(${x * 0.075}px,${y * 0.12}px)`;
-    else if (last) {
-      const tilt = (d) =>
-        Math.max(
-          -4,
-          Math.min(4, (d * 4) / Math.max(1, e.timeStamp - last.timeStamp)),
-        );
-      el.style.transform = `perspective(900px) rotateX(${tilt(last.clientY - e.clientY)}deg) rotateY(${tilt(e.clientX - last.clientX)}deg)`;
-      clearTimeout(timer);
-      timer = setTimeout(() => (el.style.transform = ""), 160);
-    }
-    last = e;
-  };
-  el.onpointerleave = () => {
-    last = null;
-    el.style.transform = "";
-  };
-});
+window.addEventListener("pointerup", () => ring.classList.remove("down"));
+window.addEventListener("pointercancel", hidePointer);
+
 cp.onclick = async () => {
   cp.disabled = true;
   cp.classList.add("busy");
