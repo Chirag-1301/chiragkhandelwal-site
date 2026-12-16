@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body id="home">
+    <div class="cur" id="cur" aria-hidden="true"></div>
+    <div class="ring" id="ring" aria-hidden="true"></div>
     <nav aria-label="Sections">
       <div class="wrap">
         <a href="#home" class="logo" aria-label="CK. Chirag Khandelwal home"
@@ -32,17 +34,11 @@
         <div popover id="menu">
           <a href="#education">Education</a><a href="#impact">Impact</a
           ><a href="#do">What I do</a><a href="#cases">Case studies</a
-          ><a href="#roles">Roles</a><a href="#journey">Journey</a
+          ><a href="#roles">Experience</a><a href="#journey">Journey</a
           ><a href="#recognition">Recognition</a
           ><a href="#beyond">Beyond work</a><a href="#contact">Contact</a>
         </div>
         <div class="actions">
-          <button id="find" aria-label="Search portfolio">
-            <svg viewBox="0 0 24 24">
-              <circle cx="10" cy="10" r="7" />
-              <path d="m15 15 6 6" />
-            </svg>
-          </button>
           <button id="theme" aria-label="Light theme">
             <svg viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="4" />
@@ -58,32 +54,17 @@
         </div>
       </div>
     </nav>
-    <dialog aria-label="Search portfolio">
-      <form method="dialog">
-        <input
-          type="search"
-          aria-label="Search portfolio"
-          placeholder="Search skills, metrics, case studies…"
-          autofocus
-        /><button aria-label="Close">×</button>
-      </form>
-      <div id="results"></div>
-    </dialog>
     <main>
       <header>
         <div class="wrap intro">
           <div>
-            <span class="hi">Product strategy · IIM Bangalore</span>
+            <span class="hi">MBA candidate · IIM Bangalore</span>
             <h1>Chirag<br /><span>Khandelwal</span></h1>
-            <p class="rise d3">
-              Engineer turned product strategist.
-              <strong>46 months at Dell Technologies</strong> building
-              automation and AI on Microsoft 365, now an
-              <strong>MBA candidate at IIM Bangalore</strong> with a
-              Pre-Placement Offer from <strong>Cocoblu Retail</strong> in Quick
-              Commerce product strategy.
+            <p>
+              Engineer turned product strategist. I built automation and AI at
+              <strong>Dell Technologies</strong> and worked on quick commerce at
+              <strong>Cocoblu Retail</strong>.
             </p>
-
             <div class="btns">
               <a class="btn f" href="#cases">See my work <span>→</span></a
               ><a class="btn" href="#contact"
@@ -111,193 +92,227 @@
           </div>
         </div>
       </header>
-      <section class="boardw" id="impact" aria-label="Impact board">
-        <div class="wrap">
-          <div class="bh">
-            <h2>Impact at a glance</h2>
-            <span>Select a number to read the story</span>
-          </div>
-          <div
-            class="board"
-            id="board"
-            role="group"
-            aria-label="Impact figures"
-          ></div>
-          <div class="story" id="story" aria-live="polite"></div>
-        </div>
-      </section>
 
-      <section class="band" id="do">
-        <div class="wrap">
-          <h2>What I do</h2>
-          <div class="pillars">
-            <div class="pl">
-              <div class="k">Build</div>
-              <h3>Tools that remove manual work</h3>
-              <p>
-                Scrapers, dashboards, add-ins and apps that teams actually use:
-                20+ Power Apps for 10+ teams with 500K+ inputs, and a Copilot
-                bot that cut 90% of info lookup.
-              </p>
-              <div class="tags">
-                <span>Python</span><span>Power BI</span><span>MS Graph API</span
-                ><span>Power Apps</span><span>Power Automate</span
-                ><span>Azure OpenAI</span>
-              </div>
-            </div>
-            <div class="pl">
-              <div class="k">Lead</div>
-              <h3>Large rollouts across many teams</h3>
-              <p>
-                Directed 5+ teams and 10+ PMs to purge 50K+ inactive M365
-                groups, and led 30+ agents and 200+ PMs through an email
-                renaming for 80K+ users.
-              </p>
-              <div class="tags">
-                <span>Program management</span><span>Governance</span
-                ><span>Stakeholder alignment</span><span>Mentoring</span>
-              </div>
-            </div>
-            <div class="pl">
-              <div class="k">Grow</div>
-              <h3>Sales through sharper product decisions</h3>
-              <p>
-                Found a brand pricing gap through root cause analysis and lifted
-                sales 82%, then wrote a 7-step launch playbook so pricing errors
-                don't repeat.
-              </p>
-              <div class="tags">
-                <span>Product strategy</span><span>Quick commerce</span
-                ><span>RCA</span><span>KPI design</span><span>Assortment</span>
-              </div>
+      <div class="wrap paired decks">
+        <section id="impact" aria-label="Impact">
+          <h2>Impact</h2>
+          <div id="board" class="deck"></div>
+        </section>
+        <section id="cases" aria-label="Case studies">
+          <div class="case-heading">
+            <h2>Case studies</h2>
+            <div class="filters" hidden>
+              <button aria-pressed="true">All</button
+              ><button aria-pressed="false">Saved</button
+              ><button id="clear" hidden>Hold to clear</button>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="band cases" id="cases">
-        <div class="wrap">
-          <h2>Case studies</h2>
-          <div class="filters">
-            <button aria-pressed="true">All</button
-            ><button aria-pressed="false">Saved</button
-            ><button id="clear" hidden>Hold to clear</button>
-          </div>
-          <div id="caselist"></div>
-        </div>
-      </section>
-
-      <section class="band" id="roles">
-        <div class="wrap">
-          <h2>Highlights by role</h2>
-          <div class="rh">
-            <div class="rhh">
-              <span class="when">Apr to May 2026</span>
-              <h3>Cocoblu Retail</h3>
+          <div id="caselist" class="deck"></div>
+        </section>
+      </div>
+      <div class="wrap paired">
+        <section id="roles">
+          <h2>Experience</h2>
+          <details class="row">
+            <summary>
+              <span
+                ><b>Cocoblu Retail</b
+                ><small>Vendor Manager Intern · Apr to May 2026</small></span
+              >
+            </summary>
+            <div class="body">
               <p>
-                Vendor Manager Intern, Amazon Now. Converted to a Pre-Placement
-                Offer.
+                Vendor Manager Intern, Amazon Now. Received a Pre-Placement
+                Offer in Quick Commerce product strategy.
               </p>
+              <div class="hl" id="hl-c"></div>
             </div>
-            <div class="hl" id="hl-c"></div>
-          </div>
-          <div class="rh">
-            <div class="rhh">
-              <span class="when">Aug 2021 to Jun 2025</span>
-              <h3>Dell Technologies</h3>
+          </details>
+          <details class="row">
+            <summary>
+              <span
+                ><b>Dell Technologies</b
+                ><small
+                  >Software Engineer II · Aug 2021 to Jun 2025</small
+                ></span
+              >
+            </summary>
+            <div class="body">
               <p>
-                Software Engineer II. Worked as PM, developer, consultant and
+                Software Engineer II. Spent 46 months building automation and AI
+                on Microsoft 365. Worked as PM, developer, consultant and
                 trainer across 10+ BUs and 20+ teams.
               </p>
+              <div class="hl" id="hl-d"></div>
             </div>
-            <div class="hl" id="hl-d"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="band edu" id="education">
-        <div class="wrap">
+          </details>
+          <details id="do" class="row">
+            <summary><b>What I do</b></summary>
+            <div class="pillars">
+              <div class="pl">
+                <div class="k">Build</div>
+                <h3>Tools that remove manual work</h3>
+                <p>
+                  Scrapers, dashboards, add-ins and apps that teams actually
+                  use: 20+ Power Apps for 10+ teams with 500K+ inputs, and a
+                  Copilot bot that cut 90% of info lookup.
+                </p>
+                <div class="tags">
+                  <span>Python</span><span>Power BI</span
+                  ><span>MS Graph API</span><span>Power Apps</span
+                  ><span>Power Automate</span><span>Azure OpenAI</span>
+                </div>
+              </div>
+              <div class="pl">
+                <div class="k">Lead</div>
+                <h3>Large rollouts across many teams</h3>
+                <p>
+                  Directed 5+ teams and 10+ PMs to purge 50K+ inactive M365
+                  groups, and led 30+ agents and 200+ PMs through an email
+                  renaming for 80K+ users.
+                </p>
+                <div class="tags">
+                  <span>Program management</span><span>Governance</span
+                  ><span>Stakeholder alignment</span><span>Mentoring</span>
+                </div>
+              </div>
+              <div class="pl">
+                <div class="k">Grow</div>
+                <h3>Sales through sharper product decisions</h3>
+                <p>
+                  Found a brand pricing gap through root cause analysis and
+                  lifted sales 82%, then wrote a 7-step launch playbook so
+                  pricing errors don't repeat.
+                </p>
+                <div class="tags">
+                  <span>Product strategy</span><span>Quick commerce</span
+                  ><span>RCA</span><span>KPI design</span
+                  ><span>Assortment</span>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details id="journey" class="row">
+            <summary><b>Journey</b></summary>
+            <div class="jr" id="jr"></div>
+          </details>
+        </section>
+        <section id="education">
           <h2>Education</h2>
           <div class="ed">
-            <div class="e">
-              <span class="lv">MBA (PGP) · 2027</span>
-              <h3>Indian Institute of Management, Bangalore</h3>
-              <div class="sc">3.39/4.00<small>till term IV</small></div>
-              <ul>
-                <li>
-                  PPO from Cocoblu Retail in Quick Commerce product strategy;
-                  launched 10+ brands and 150+ ASINs on Amazon Now
-                </li>
-                <li>
-                  Treasurer, Sigma PM &amp; Tech Club: budgeted ₹1.8L+, led a
-                  team of 14, organised 10+ events and competitions, 5K+ reach
-                </li>
-                <li>
-                  Selected for student exchange (1/2 of 550+) at RSM Erasmus
-                  University, Netherlands, FT 2026 Global MiM rank 13
-                </li>
-              </ul>
+            <details class="row">
+              <summary>
+                <span
+                  ><b>MBA (PGP) · 2027</b
+                  ><small
+                    >Indian Institute of Management, Bangalore</small
+                  ></span
+                >
+              </summary>
+              <div class="body">
+                <div class="sc">3.39/4.00<small>till term IV</small></div>
+                <ul>
+                  <li>
+                    PPO from Cocoblu Retail in Quick Commerce product strategy;
+                    launched 10+ brands and 150+ ASINs on Amazon Now
+                  </li>
+                  <li>
+                    Treasurer, Sigma PM &amp; Tech Club: budgeted ₹1.8L+, led a
+                    team of 14, organised 10+ events and competitions, 5K+ reach
+                  </li>
+                  <li>
+                    Selected for student exchange (1/2 of 550+) at RSM Erasmus
+                    University, Netherlands, FT 2026 Global MiM rank 13
+                  </li>
+                </ul>
+              </div>
+            </details>
+            <details class="row">
+              <summary>
+                <span
+                  ><b>B.Tech, Computer Science · 2021</b
+                  ><small
+                    >Kalinga Institute of Industrial Technology,
+                    Bhubaneswar</small
+                  ></span
+                >
+              </summary>
+              <div class="body">
+                <div class="sc">
+                  9.63/10.00<small>dept. rank 12/850+</small>
+                </div>
+                <ul>
+                  <li>
+                    Pre-Placement Offer from Dell Technologies, 7/21 out of 4K+
+                  </li>
+                  <li>
+                    Built a challan generator that has produced 5K+ invoices to
+                    date
+                  </li>
+                </ul>
+              </div>
+            </details>
+            <details class="row">
+              <summary>
+                <span
+                  ><b>Class XII (ISC) · 2017</b
+                  ><small
+                    >M.P. Birla Foundation Higher Secondary School,
+                    Kolkata</small
+                  ></span
+                >
+              </summary>
+              <div class="body"><div class="sc">89.50%</div></div>
+            </details>
+            <details class="row">
+              <summary>
+                <span
+                  ><b>Class X (ICSE) · 2015</b
+                  ><small
+                    >M.P. Birla Foundation Higher Secondary School,
+                    Kolkata</small
+                  ></span
+                >
+              </summary>
+              <div class="body"><div class="sc">94.00%</div></div>
+            </details>
+          </div>
+
+          <details class="row">
+            <summary><b>Certifications</b></summary>
+            <div class="certs">
+              <span>Microsoft AZ-900 (Azure Fundamentals), 2022</span
+              ><span>Microsoft Technology Associate in Java, 2019</span>
             </div>
-            <div class="e">
-              <span class="lv">B.Tech, Computer Science · 2021</span>
-              <h3>Kalinga Institute of Industrial Technology, Bhubaneswar</h3>
-              <div class="sc">9.63/10.00<small>dept. rank 12/850+</small></div>
-              <ul>
-                <li>
-                  Pre-Placement Offer from Dell Technologies, 7/21 out of 4K+
-                </li>
-                <li>
-                  Built a challan generator that has produced 5K+ invoices to
-                  date
-                </li>
-              </ul>
+          </details>
+        </section>
+      </div>
+      <section class="wrap" id="recognition">
+        <div class="gallery-heading">
+          <h2>Awards &amp; recognition</h2>
+          <button
+            id="show-awards"
+            aria-controls="aw"
+            aria-expanded="false"
+          ></button>
+        </div>
+        <div class="aw" id="aw"></div>
+      </section>
+      <section class="wrap" id="beyond">
+        <details class="row">
+          <summary><h2>Beyond work</h2></summary>
+          <div class="two">
+            <div>
+              <h3>Leading outside the job</h3>
+              <ul class="ls" id="lead"></ul>
             </div>
-            <div class="e">
-              <span class="lv">Class XII (ISC) · 2017</span>
-              <h3>M.P. Birla Foundation Higher Secondary School, Kolkata</h3>
-              <div class="sc">89.50%</div>
-            </div>
-            <div class="e">
-              <span class="lv">Class X (ICSE) · 2015</span>
-              <h3>M.P. Birla Foundation Higher Secondary School, Kolkata</h3>
-              <div class="sc">94.00%</div>
+            <div>
+              <h3>Giving back</h3>
+              <ul class="ls" id="give"></ul>
             </div>
           </div>
-          <div class="certs">
-            <b>Certifications</b
-            ><span>Microsoft AZ-900 (Azure Fundamentals), 2022</span
-            ><span>Microsoft Technology Associate in Java, 2019</span>
-          </div>
-        </div>
+        </details>
       </section>
-
-      <section class="band" id="journey">
-        <div class="wrap">
-          <h2>Journey</h2>
-          <div class="jr" id="jr"></div>
-        </div>
-      </section>
-
-      <section class="band cases" id="recognition">
-        <div class="wrap">
-          <h2>Recognition</h2>
-          <div class="aw" id="aw"></div>
-        </div>
-      </section>
-
-      <section class="band" id="beyond">
-        <div class="wrap two">
-          <div>
-            <h2>Leading outside the job</h2>
-            <ul class="ls" id="lead"></ul>
-          </div>
-          <div>
-            <h2>Giving back</h2>
-            <ul class="ls" id="give"></ul>
-          </div>
-        </div>
-      </section>
-
       <section class="band ct" id="contact">
         <div class="wrap">
           <h2>

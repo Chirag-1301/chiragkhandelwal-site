@@ -8,136 +8,117 @@ const esc = (s) =>
   );
 const stats = [
   {
+    q: "How could Dell spend less on Microsoft licenses?",
     n: "$2Mn+",
     l: "saved every year",
     w: "Dell Technologies",
-    s: "Spearheaded Microsoft license optimisation with 20+ members and recovered 20K+ licenses.",
+    s: "I led a team of 20+ to recover unused Microsoft licenses. We reclaimed 20,000+ licenses, cutting annual costs by more than $2 million.",
   },
   {
+    q: "What happened when a brand aligned its prices across apps?",
     n: "82%",
     l: "sales increase",
     w: "Cocoblu Retail",
-    s: "Diagnosed a brand pricing gap with root cause analysis and aligned 4+ Quick Commerce apps. Units velocity rose 97%.",
+    s: "I traced a pricing gap to inconsistent prices across quick commerce apps. We aligned prices across 4+ apps, and unit velocity rose 97%.",
   },
   {
+    q: "How did my performance at Dell compare with my peers?",
+    action: "See the details",
     n: "Top 0.1%",
     l: "of 1.5L+ employees",
     w: "Dell Technologies",
     s: "Fast-track promotion in 18 months against an average of 30, rated 5-star across 2 cycles.",
   },
   {
+    q: "How many people did the new group policy reach?",
     n: "240K+",
     l: "users reached",
     w: "Dell Technologies",
     s: "Enforced a group expiration policy for 240K+ and built 2 Outlook add-ins with Cisco via MS Graph API.",
   },
   {
+    q: "How could the team research brands faster?",
     n: "6.9L+",
     l: "products analysed",
     w: "Cocoblu Retail",
     s: "Architected a Python web scraper across 6+ apps that cut brand research turnaround by 95%.",
   },
   {
+    q: "How much ownerless data could we remove?",
     n: "9 TB+",
     l: "ownerless data cleaned",
     w: "Dell Technologies",
     s: "Pioneered M365 Asset Lifecycle governance and automated cleanup of 120K+ objects.",
   },
   {
+    q: "How did our insurance prototypes fare nationally?",
+    action: "See the details",
     n: "Top 4",
     l: "of 1.9K+ teams",
     w: "ICICI Lombard Case Comp.",
     s: "National Finalist from IIMB, prototyping SME and Motor Insurance solutions.",
   },
   {
+    q: "How am I doing academically at IIM Bangalore?",
+    action: "See the details",
     n: "3.39",
     l: "GPA out of 4.00 at IIMB",
     w: "IIM Bangalore",
     s: "Till term IV. Before that, 9.63/10.00 in B.Tech CSE at KIIT with department rank 12/850+.",
   },
 ];
-const board = document.getElementById("board"),
-  story = document.getElementById("story");
-board.innerHTML = stats
-  .map(
-    (x, i) =>
-      `<button class="tile" type="button" data-i="${i}" aria-pressed="false"><b>${esc(x.n)}</b><span>${esc(x.l)}</span></button>`,
-  )
-  .join("");
-const pick = (i) => {
-  board
-    .querySelectorAll(".tile")
-    .forEach((t) =>
-      t.setAttribute("aria-pressed", t.dataset.i == i ? "true" : "false"),
-    );
-  const x = stats[i];
-  story.classList.remove("swap");
-  void story.offsetWidth;
-  story.classList.add("swap");
-  story.innerHTML = `<i>${esc(x.w)}</i><p>${esc(x.s)}<small>${esc(x.n)} ${esc(x.l)}</small></p>`;
-};
-board.addEventListener("click", (e) => {
-  const t = e.target.closest(".tile");
-  if (t) {
-    pick(t.dataset.i);
-    story.scrollIntoView({ block: "nearest" });
-  }
-});
-pick(0);
 const cases = [
   {
+    q: "Which products should launch on Amazon Now?",
+    o: "Cocoblu Retail",
+    h: "Choosing what to launch on Amazon Now",
+    b: "150+",
+    bl: "ASINs selected",
+    w: "The team needed to compare brands and products across 6+ quick commerce apps.",
+    how: "I used Python to collect data on 690,000+ products, then ranked them in Power BI using 15+ KPIs.",
+    r: "Brand research took 95% less time. The 150+ shortlisted ASINs covered 10+ brands with ₹1Cr+ in weekly sales.",
+  },
+  {
+    q: "How could we classify 10,000+ license requests at no extra cost?",
     o: "Dell Technologies",
     h: "Recovering 20K+ Microsoft licenses",
     b: "$2Mn+",
     bl: "saved every year",
     w: "Microsoft license optimisation across the company.",
-    how: "Led 20+ members; built a no-cost license classifier in Power Automate for 10K+ requests a year.",
+    how: "I led a team of 20+ and built a Power Automate classifier that handled 10,000+ requests a year at no extra cost.",
     r: "20K+ licenses recovered and license request handling time cut by 90%.",
   },
   {
+    q: "How could a pricing fix become a repeatable launch process?",
     o: "Cocoblu Retail",
     h: "Fixing a brand pricing gap on Quick Commerce",
     b: "+82%",
     bl: "sales",
     w: "A brand priced inconsistently across Quick Commerce apps.",
-    how: "Root cause analysis, alignment across 4+ apps, and interviews with 15+ brand managers for a 7-step launch playbook.",
+    how: "I identified the pricing gap, aligned prices across 4+ apps and interviewed 15+ brand managers to build a seven-step launch playbook.",
     r: "Sales up 82%, units velocity up 97%, 5+ brands onboarded with the playbook.",
   },
   {
-    o: "Cocoblu Retail",
-    h: "Choosing what to launch on Amazon Now",
-    b: "150+",
-    bl: "ASINs picked",
-    w: "Pick the right brands and products to launch.",
-    how: "Python scraper over 6.9L+ products on 6+ apps, then a Power BI ranker on 15+ KPIs.",
-    r: "Brand research turnaround down 95%; top 150+ ASINs across 10+ brands at ₹1Cr+ sales a week.",
-  },
-  {
+    q: "How could employees find answers across 5+ SharePoint sites?",
     o: "Dell Technologies",
     h: "A Copilot bot for faster answers",
     b: "90%",
     bl: "less info lookup",
     w: "Information scattered across 5+ SharePoint sites.",
-    how: "Hosted an MS Copilot bot built on Azure OpenAI.",
+    how: "I hosted a Microsoft Copilot bot built on Azure OpenAI.",
     r: "1K+ users engaged and 90% less time spent looking things up.",
   },
   {
+    q: "How could Dell retire inactive Microsoft 365 groups at scale?",
     o: "Dell Technologies",
     h: "Cleaning up a 240K-user Microsoft 365 estate",
     b: "50K+",
     bl: "inactive groups purged",
     w: "Inactive groups, ownerless data and external accounts.",
-    how: "Directed 5+ teams and 10+ PMs; audited 3K+ non-Dell mailboxes with 50+ leaders.",
+    how: "I directed 5+ teams and 10+ PMs and audited 3,000+ non-Dell mailboxes with 50+ leaders.",
     r: "Expiration policy for 240K+, 9 TB+ of data and 120K+ objects cleaned, 2K+ external accounts purged.",
   },
 ];
-document.getElementById("caselist").innerHTML = cases
-  .map(
-    (c, i) =>
-      `<article class="case" style="--i:${i}"><div class="cl"><div class="org">${esc(c.o)}</div><h3>${esc(c.h)}</h3><div class="big">${esc(c.b)}</div><div class="bl">${esc(c.bl)}</div></div><div class="cr"><div><b>What</b><p>${esc(c.w)}</p></div><div><b>How</b><p>${esc(c.how)}</p></div><div><b>Result</b><p>${esc(c.r)}</p></div></div></article>`,
-  )
-  .join("");
-
 const jr = [
   {
     t: "2005 to 2017",
@@ -247,13 +228,6 @@ const aw = [
     "MPB 2016\u201317",
   ],
 ];
-document.getElementById("aw").innerHTML = aw
-  .map(
-    (a) =>
-      `<div class="a"><b>${esc(a[0])}</b><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p><small>${esc(a[3])}</small></div>`,
-  )
-  .join("");
-
 const hl = (id, a) => {
   document.getElementById(id).innerHTML = a
     .map(
@@ -445,21 +419,8 @@ if (!photo.complete) {
   photo.onload = photo.onerror = () =>
     photo.parentElement.classList.remove("loading");
 }
-const icons = [
-  "M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6M12 3v18",
-  "M2 18l7-7 4 4 9-10m-7 0h7v7",
-  "M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v7m-5 0h10",
-  "M2 21v-2q0-5 7-5t7 5v2M9 3a4 4 0 1 0 .01 0M16 3q7 4 0 8m2 4q4 0 4 6",
-  "M2 7l10-5 10 5v11l-10 5-10-5zM2 7l10 5 10-5M12 12v11",
-  "M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6",
-  "M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z",
-  "M1 9l11-6 11 6-11 6zM6 12v6q6 5 12 0v-6",
-];
 const svg = (d) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-all(".tile").forEach((tile, i) =>
-  tile.insertAdjacentHTML("afterbegin", svg(icons[i])),
-);
 const menu = $("#menu"),
   more = $("#more");
 function positionMenu() {
@@ -485,24 +446,109 @@ function scrollState() {
   let active = links
     .filter((a) => $(a.hash).getBoundingClientRect().top < 150)
     .pop();
+  // On desktop both sections share a row. Respect the chosen anchor.
+  if (
+    active?.hash === "#cases" &&
+    location.hash === "#impact" &&
+    $("#impact").offsetTop === $("#cases").offsetTop
+  )
+    active = links.find((a) => a.hash === "#impact");
   links.forEach((a) => a.classList.toggle("active", a === active));
   if (active) glide(active);
 }
+addEventListener("hashchange", scrollState);
 addEventListener("scroll", scrollState, { passive: true });
 scrollState();
+// Keep slide navigation outside the changing content so keyboard focus stays put.
+function makeDeck(container, items, content) {
+  container.innerHTML = `
+    <div class="slides" aria-live="polite" aria-atomic="true">
+      ${items.map((item, i) => `<article hidden class="slide">${content(item, i)}</article>`).join("")}
+    </div>
+    <div class="pager">
+      <button aria-label="Previous ${container.id === "board" ? "impact" : "case study"}">← Previous</button>
+      <span></span>
+      <button aria-label="Next ${container.id === "board" ? "impact" : "case study"}">Next →</button>
+    </div>`;
+  const slides = [...container.querySelectorAll(".slide")];
+  const pager = container.querySelector(".pager");
+  let active = 0,
+    indices = items.map((_, i) => i);
+  function show(index) {
+    if (index !== active) slides[active].querySelector("details").open = false;
+    active = index;
+    slides.forEach((slide, i) => (slide.hidden = i !== active));
+    const position = indices.indexOf(active) + 1;
+    pager.querySelector("span").textContent = position + " / " + indices.length;
+    slides[active].setAttribute(
+      "aria-label",
+      position + " of " + indices.length,
+    );
+    pager
+      .querySelectorAll("button")
+      .forEach((b) => (b.disabled = indices.length < 2));
+  }
+  function move(step) {
+    show(
+      indices[
+        (indices.indexOf(active) + step + indices.length) % indices.length
+      ],
+    );
+  }
+  pager.firstElementChild.onclick = () => move(-1);
+  pager.lastElementChild.onclick = () => move(1);
+  show(0);
+  return {
+    slides,
+    filter(predicate) {
+      indices = items.map((_, i) => i).filter((i) => predicate(items[i]));
+      show(indices.includes(active) ? active : indices[0]);
+    },
+  };
+}
+function decision(
+  org,
+  question,
+  number,
+  label,
+  body,
+  action = "See the decision",
+) {
+  return `<div class="org">${esc(org)}</div>
+    <h3>${esc(question)}</h3>
+    <div class="metric"><b>${esc(number)}</b> ${esc(label)}</div>
+    <details><summary><span class="closed">${action}</span><span class="opened">Show less</span></summary>
+      <div class="answer">${body}</div>
+    </details>`;
+}
+makeDeck($("#board"), stats, (item) =>
+  decision(
+    item.w,
+    item.q,
+    item.n,
+    item.l,
+    `<p>${esc(item.s)}</p>`,
+    item.action,
+  ),
+);
+const caseDeck = makeDeck($("#caselist"), cases, (item) =>
+  decision(
+    item.o,
+    item.q,
+    item.b,
+    item.bl,
+    `<h4>Challenge</h4><p>${esc(item.w)}</p><h4>Decision</h4><p>${esc(item.how)}</p><h4>Outcome</h4><p>${esc(item.r)}</p>`,
+  ),
+);
 const filters = all(".filters button"),
-  clearSaved = $("#clear"),
-  cards = all(".case");
+  clearSaved = $("#clear");
 let saved = new Set(),
   onlySaved = false;
 try {
-  saved = new Set(JSON.parse(localStorage.saved));
+  const previous = JSON.parse(localStorage.getItem("saved") || "[]");
+  saved = new Set(cases.filter((c) => previous.includes(c.h)).map((c) => c.h));
 } catch {}
-$("#caselist").insertAdjacentHTML(
-  "afterend",
-  '<p id="empty" role="status">No saved case studies yet. Select a heart to save one on this device.</p>',
-);
-cards.forEach((card, i) => {
+caseDeck.slides.forEach((card, i) => {
   card.id = "case-" + i;
   const heart = document.createElement("button");
   heart.className = "heart";
@@ -513,23 +559,25 @@ cards.forEach((card, i) => {
     if (saved.has(title)) saved.delete(title);
     else saved.add(title);
     renderSaved();
-    if (card.hidden) filters[1].focus();
+    if (card.hidden) $("#cases .slide:not([hidden]) .heart").focus();
   };
   card.append(heart);
 });
 function renderSaved() {
   store("saved", JSON.stringify([...saved]));
-  cards.forEach((card, i) => {
-    const selected = saved.has(cases[i].h);
-    card.hidden = onlySaved && !selected;
-    card.querySelector(".heart").setAttribute("aria-pressed", selected);
-  });
+  if (!saved.size) onlySaved = false;
+  caseDeck.slides.forEach((card, i) =>
+    card
+      .querySelector(".heart")
+      .setAttribute("aria-pressed", saved.has(cases[i].h)),
+  );
+  caseDeck.filter((c) => !onlySaved || saved.has(c.h));
+  $(".filters").hidden = !saved.size;
   filters[1].textContent = "Saved (" + saved.size + ")";
   filters[0].setAttribute("aria-pressed", !onlySaved);
   filters[1].setAttribute("aria-pressed", onlySaved);
+  clearSaved.hidden = !onlySaved;
   glide(filters[+onlySaved]);
-  clearSaved.hidden = !onlySaved || !saved.size;
-  $("#empty").hidden = !onlySaved || saved.size > 0;
 }
 filters.slice(0, 2).forEach(
   (button, i) =>
@@ -544,6 +592,43 @@ addEventListener("resize", () => {
   scrollState();
   glide(filters[+onlySaved]);
 });
+
+const awards = $("#aw"),
+  showAwards = $("#show-awards");
+awards.innerHTML = aw
+  .map(
+    ([score, title, detail, date]) => `
+  <details class="a"><summary><span><small>${esc(date)}</small><b>${esc(score)}</b>${esc(title)}</span></summary>
+  <p>${esc(detail)}</p></details>`,
+  )
+  .join("");
+function expandAwards(expanded) {
+  showAwards.setAttribute("aria-expanded", expanded);
+  showAwards.textContent = expanded
+    ? "Show fewer −"
+    : `View all ${aw.length} +`;
+  all("#aw details").forEach((card, i) => {
+    card.hidden = !expanded && i >= 3;
+    if (card.hidden) card.open = false;
+  });
+}
+showAwards.onclick = () =>
+  expandAwards(showAwards.getAttribute("aria-expanded") !== "true");
+expandAwards(false);
+function openDestination(hash) {
+  if (["#do", "#journey", "#beyond"].includes(hash)) {
+    const dest = $(hash);
+    (dest.matches("details") ? dest : dest.querySelector("details")).open =
+      true;
+  }
+}
+openDestination(location.hash);
+addEventListener("hashchange", () => openDestination(location.hash));
+all("#menu a").forEach((link) =>
+  link.addEventListener("click", () => openDestination(link.hash)),
+);
+new ResizeObserver(scrollState).observe(document.body);
+
 let hold;
 function cancelHold() {
   clearTimeout(hold);
@@ -553,7 +638,7 @@ function resetSaved() {
   cancelHold();
   saved.clear();
   renderSaved();
-  filters[1].focus();
+  $("#cases .slide:not([hidden]) .heart")?.focus();
 }
 clearSaved.onpointerdown = (e) => {
   if (e.button !== 0) return;
@@ -568,92 +653,66 @@ clearSaved.onpointerup =
 clearSaved.onclick = (e) => {
   if (!e.detail && confirm("Clear saved case studies?")) resetSaved();
 };
-const dialog = $("dialog"),
-  input = $("input");
-const entries = all("section").map((section) => ({
-  name: section.querySelector("h2").textContent,
-  hash: "#" + section.id,
-  text:
-    section.textContent +
-    (section.id === "impact" ? JSON.stringify(stats) : ""),
-}));
-entries.push(
-  ...cases.map((c, i) => ({
-    name: c.h,
-    hash: "#case-" + i,
-    text: Object.values(c).join(" "),
-  })),
+
+// Match the original pointer's size and easing. Stop the loop once the ring settles.
+const dot = $("#cur"),
+  ring = $("#ring");
+const mouseEnabled = matchMedia(
+  "(hover: hover) and (pointer: fine) and (forced-colors: none)",
 );
-input.oninput = () => {
-  const hits = entries.filter((entry) =>
-    entry.text.toLowerCase().includes(input.value.trim().toLowerCase()),
+let x, y, rx, ry, frame;
+function hidePointer() {
+  root.classList.remove("has-cur");
+  ring.classList.remove("down", "big");
+  cancelAnimationFrame(frame);
+  frame = 0;
+}
+function follow() {
+  rx += (x - rx) * 0.14;
+  ry += (y - ry) * 0.14;
+  ring.style.transform = `translate(${rx}px,${ry}px)`;
+  frame =
+    Math.abs(x - rx) + Math.abs(y - ry) > 0.2
+      ? requestAnimationFrame(follow)
+      : 0;
+}
+function point(event) {
+  if (
+    event.pointerType !== "mouse" ||
+    reduced.matches ||
+    !mouseEnabled.matches ||
+    event.target.closest("#menu")
+  ) {
+    hidePointer();
+    return;
+  }
+  x = event.clientX;
+  y = event.clientY;
+  if (!root.classList.contains("has-cur")) {
+    rx = x;
+    ry = y;
+    root.classList.add("has-cur");
+  }
+  dot.style.transform = `translate(${x}px,${y}px)`;
+  ring.classList.toggle(
+    "big",
+    !!event.target.closest("a,button,summary,.deck,.a,.pl"),
   );
-  $("#results").innerHTML =
-    hits
-      .map((entry) => `<a href="${entry.hash}">${esc(entry.name)}</a>`)
-      .join("") || "No results";
-};
-$("#find").onclick = () => {
-  input.value = "";
-  input.oninput();
-  dialog.showModal();
-};
-$("#results").onclick = (e) => {
-  if (e.target.closest("a")) {
-    filters[0].click();
-    dialog.close();
-  }
-};
-input.onkeydown = (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    $("#results a")?.click();
-  }
-};
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
-};
-addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-    e.preventDefault();
-    $("#find").click();
-  }
+  if (!frame) frame = requestAnimationFrame(follow);
+}
+document.addEventListener("pointermove", point, { passive: true });
+document.addEventListener("pointerover", point);
+document.addEventListener("pointerleave", hidePointer);
+window.addEventListener("blur", hidePointer);
+reduced.addEventListener("change", hidePointer);
+mouseEnabled.addEventListener("change", hidePointer);
+window.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse") ring.classList.add("down");
+  else hidePointer();
 });
-addEventListener(
-  "pointermove",
-  (e) => {
-    if (reduced.matches || e.pointerType !== "mouse") return;
-    root.style.setProperty("--x", e.clientX + "px");
-    root.style.setProperty("--y", e.clientY + "px");
-  },
-  { passive: true },
-);
-all(".btn,.tile,.case").forEach((el) => {
-  let last, timer;
-  el.onpointermove = (e) => {
-    if (reduced.matches || e.pointerType !== "mouse") return;
-    const r = el.getBoundingClientRect(),
-      x = e.clientX - r.left - r.width / 2,
-      y = e.clientY - r.top - r.height / 2;
-    if (el.matches(".btn"))
-      el.style.transform = `translate(${x * 0.075}px,${y * 0.12}px)`;
-    else if (last) {
-      const tilt = (d) =>
-        Math.max(
-          -4,
-          Math.min(4, (d * 4) / Math.max(1, e.timeStamp - last.timeStamp)),
-        );
-      el.style.transform = `perspective(900px) rotateX(${tilt(last.clientY - e.clientY)}deg) rotateY(${tilt(e.clientX - last.clientX)}deg)`;
-      clearTimeout(timer);
-      timer = setTimeout(() => (el.style.transform = ""), 160);
-    }
-    last = e;
-  };
-  el.onpointerleave = () => {
-    last = null;
-    el.style.transform = "";
-  };
-});
+window.addEventListener("pointerup", () => ring.classList.remove("down"));
+window.addEventListener("pointercancel", hidePointer);
+
 cp.onclick = async () => {
   cp.disabled = true;
   cp.classList.add("busy");
