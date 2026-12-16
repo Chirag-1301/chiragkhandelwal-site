@@ -87,6 +87,7 @@ nav .wrap,
 .actions,
 .btns,
 .btn,
+.bh,
 footer .wrap,
 .filters,
 .location,
@@ -125,9 +126,13 @@ button,
 .logo span,
 .org,
 .k,
+.when,
+.lv,
 time,
 .ls i,
-.a b {
+.cr b,
+.a b,
+.story i {
   color: var(--blue);
 }
 .links,
@@ -207,7 +212,7 @@ nav .btn {
   margin-left: 7px;
 }
 .btn:hover,
-.deck:hover {
+.tile:hover {
   border-color: var(--blue);
 }
 .btns {
@@ -268,6 +273,7 @@ h1 {
   margin: 24px 0;
 }
 h1 span,
+.big,
 .sc {
   background: linear-gradient(106deg, var(--cyan), #528dff 47%, var(--violet));
   background-clip: text;
@@ -276,9 +282,12 @@ h1 span,
 p,
 li,
 .h,
+.bl,
 .certs,
 footer,
-small {
+small,
+.bh span,
+.tile span {
   color: var(--muted);
 }
 header p {
@@ -354,16 +363,17 @@ strong {
   color: var(--blue);
   width: 16px;
 }
+.bh,
 footer .wrap {
   justify-content: space-between;
   gap: 12px;
   font-size: 14px;
 }
 section {
-  padding: 32px 0;
+  padding: 52px 0;
 }
-.decks section {
-  padding-top: 10px;
+#impact {
+  padding-top: 12px;
 }
 h2 {
   font-size: 36px;
@@ -371,275 +381,142 @@ h2 {
   line-height: 1.2;
   margin-bottom: 28px;
 }
-.paired,
-.two,
-.aw {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
+.bh {
+  margin-bottom: 22px;
 }
-.paired section {
-  min-width: 0;
-}
-section h2 {
-  font-size: 30px;
-  margin-bottom: 20px;
-}
-.decks h2,
-.gallery-heading h2,
-#beyond h2 {
+.bh h2 {
   margin: 0;
+  font-size: 29px;
 }
-.case-heading,
-.gallery-heading,
-.pager,
-summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+.board,
+.ed,
+.pillars,
+#caselist,
+.aw,
+.jr,
+.two,
+.hl,
+.rh {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 }
-.case-heading,
-.gallery-heading {
-  flex-wrap: wrap;
+.board {
+  grid-template-columns: repeat(4, 1fr);
 }
-.case-heading,
-.gallery-heading,
-.decks #impact h2 {
-  min-height: 40px;
-  margin-bottom: 16px;
-}
-.deck,
+.tile,
+.e,
+.case,
+.pl,
+.story,
+.st,
 .a,
+.rh,
 .ls li {
+  background:
+    linear-gradient(125deg, var(--wash), transparent 80%), var(--glass);
   border: 1px solid var(--line);
   border-radius: 20px;
-  background:
-    linear-gradient(130deg, var(--wash), transparent 72%), var(--glass);
+  padding: 26px;
 }
-.deck {
-  --accent: var(--cyan);
+.tile {
+  text-align: left;
   position: relative;
-  overflow: hidden;
-  container-type: inline-size;
+  padding: 21px 24px;
+  --tone: var(--blue);
 }
-#caselist {
-  --accent: var(--violet);
-  --wash: #9c68ff18;
+.tile:nth-child(4n + 2),
+.case:nth-child(even),
+.a:nth-child(even) {
+  --tone: var(--cyan);
+  --wash: #12d6ff10;
 }
-.slide {
-  position: relative;
-  padding: 26px 28px 16px;
+.tile:nth-child(4n + 3),
+.case:nth-child(3n),
+.pl:nth-child(3) {
+  --tone: var(--violet);
+  --wash: #985aff19;
 }
-.deck .org {
-  color: var(--accent);
-  letter-spacing: 0.02em;
-  padding-right: 36px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.tile[aria-pressed="true"] {
+  border-color: var(--tone);
 }
-.org:before {
+.tile svg {
+  display: block;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 11px;
+}
+.tile:after {
   content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+  width: 14px;
+  height: 14px;
   background: currentColor;
-  box-shadow: 0 0 10px currentColor;
-}
-.deck h3 {
-  font-size: clamp(22px, 5.2cqw, 30px);
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  margin: 18px 0;
-  min-height: 2.46em;
-}
-.metric {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M6 5h13v13' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  position: absolute;
+  right: 20px;
+  top: 16px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 18px;
 }
-.metric b,
+.tile b,
+.big,
 .sc {
-  font-size: clamp(30px, 7.2cqw, 42px);
-  font-weight: 600;
+  display: block;
+  font-size: clamp(28px, 3vw, 42px);
   letter-spacing: -0.05em;
-  line-height: 1.2;
-}
-.metric b {
-  color: var(--accent);
-  margin-right: 5px;
-  vertical-align: middle;
-}
-summary {
-  list-style: none;
-  cursor: pointer;
-  min-height: 44px;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary:after {
-  content: "+";
-  font-size: 22px;
-  line-height: 1;
-  font-weight: 400;
-  color: var(--blue);
-  flex: none;
-  transition: transform 0.2s;
-}
-details[open] > summary:after {
-  transform: rotate(45deg);
-}
-summary:hover,
-.deck summary,
-#show-awards,
-.h b {
-  color: var(--blue);
-}
-.deck summary {
-  justify-content: start;
-  font-size: 15px;
-  gap: 7px;
   margin-top: 10px;
-  width: fit-content;
   font-weight: 600;
 }
-details[open] .closed,
-details:not([open]) .opened {
-  display: none;
+.tile span,
+.ls span,
+.h span,
+small,
+.certs span,
+.phone {
+  display: block;
 }
-.answer {
-  padding-bottom: 6px;
+.story,
+.rh,
+.filters {
+  margin-top: 16px;
 }
-.answer h4 {
-  margin: 12px 0 3px;
+.story {
+  display: flex;
+  gap: 28px;
 }
-.answer p,
-.body,
-.ls,
-.pl p,
-.st p,
-.a p {
-  font-size: 15px;
+.story i {
+  flex: none;
 }
-.pager {
-  border-top: 1px solid var(--line);
-  margin: 0 28px;
-  padding: 6px 0;
-  font-size: 13px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.pager button,
-#show-awards {
-  min-height: 44px;
-}
-.pager button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-.slide:not([hidden]),
-details[open] > :not(summary) {
-  animation: appear 0.26s ease-out;
+.swap {
+  animation: appear 0.3s;
 }
 @keyframes appear {
   from {
-    opacity: 0.35;
-    transform: translateY(4px);
+    opacity: 0.3;
+    transform: translateY(5px);
   }
 }
-.row {
-  border-top: 1px solid var(--line);
-}
-.row:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.row summary {
-  padding: 16px 0;
-  min-height: 63px;
-}
-.row small {
-  font-size: 14px;
-  margin-top: 3px;
-  line-height: 1.45;
-}
-.row[open] > summary {
-  color: var(--blue);
-}
-.body,
-.certs,
-.pl,
-.st {
-  padding: 0 0 20px;
-}
-.body ul {
-  margin-bottom: 0;
-}
-.h span,
-.certs span,
-.phone,
-small,
-.ls span {
-  display: block;
-}
-.h b {
-  font-size: 18px;
-}
+.pillars,
+.jr,
 .aw {
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
 }
-.a {
-  border-radius: 16px;
+.case:last-child,
+.aw .a:first-child {
+  grid-column: span 2;
 }
-.a summary {
-  padding: 17px 19px;
-  align-items: flex-start;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.35;
+.case:last-child {
+  display: grid;
+  grid-template-columns: 40% 60%;
 }
-.a summary {
-  min-height: 155px;
+.case {
+  position: relative;
 }
-.aw .a b {
-  display: block;
-  font: bold 23px/1.25 Arial;
-  letter-spacing: -0.035em;
-  margin: 6px 0;
-}
-.a:nth-child(3n + 2) b {
-  color: var(--cyan);
-}
-.a:nth-child(3n + 3) b {
-  color: var(--violet);
-}
-.a p {
-  margin: 0 19px 18px;
-}
-#beyond {
-  padding-top: 0;
-}
-#beyond summary {
-  padding: 22px 0;
-}
-.ls li {
-  padding: 18px;
-}
-@container (max-width:410px) {
-  .slide {
-    padding: 20px 18px 10px;
-  }
-  .pager {
-    margin: 0 18px;
-  }
-  .pager button {
-    font-size: 13px;
-  }
-  .deck h3 {
-    min-height: 0;
-  }
+.cl {
+  padding-right: 35px;
 }
 h3 {
   font-size: 22px;
@@ -649,17 +526,27 @@ h3 {
 }
 .org,
 .k,
+.when,
+.lv,
 time,
 .ls i,
-.a b {
+.cr b,
+.a b,
+.story i {
   font: 600 13px/1.6 Arial;
 }
+.cr > div,
 .h,
 .certs {
   border-top: 1px solid var(--line);
   padding-top: 14px;
   margin-top: 16px;
 }
+.rh {
+  grid-template-columns: 30% 1fr;
+  gap: 30px;
+}
+.h b,
 .ls b,
 .certs b {
   color: var(--ink);
@@ -725,9 +612,8 @@ footer {
 #menu a:hover {
   background: var(--wash);
 }
-.filters button {
-  padding: 6px 10px;
-  font-size: 13px;
+.filters {
+  margin-bottom: 22px;
 }
 #clear,
 #cp {
@@ -791,8 +677,16 @@ footer {
   .actions {
     gap: 5px;
   }
+  .board,
+  .aw,
+  .jr {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .intro {
     padding: 50px 0;
+  }
+  .tile b {
+    font-size: 34px;
   }
 }
 @media (max-width: 830px) {
@@ -803,8 +697,9 @@ footer {
     order: 3;
     margin-left: 10px;
   }
+  .pillars,
   .two,
-  .paired {
+  .rh {
     grid-template-columns: 1fr;
   }
   .intro {
@@ -815,6 +710,9 @@ footer {
   }
   .location {
     font-size: 11px;
+  }
+  .case:last-child {
+    display: block;
   }
 }
 @media (max-width: 700px) {
@@ -859,11 +757,46 @@ footer {
     padding: 11px 12px;
     gap: 6px;
   }
-  .a summary {
-    min-height: 0;
+  .bh,
+  .story {
+    display: block;
   }
-  .aw {
-    grid-template-columns: 1fr;
+  .bh h2 {
+    font-size: 25px;
+  }
+  .bh {
+    margin-bottom: 14px;
+  }
+  .tile {
+    padding: 15px;
+  }
+  .tile b {
+    font-size: clamp(23px, 7vw, 34px);
+  }
+  .tile span {
+    font-size: 13px;
+  }
+  .board {
+    gap: 10px;
+  }
+  .aw,
+  .jr,
+  .ed,
+  #caselist,
+  .hl {
+    display: block;
+  }
+  .a,
+  .st,
+  .e,
+  .case {
+    margin-bottom: 14px;
+  }
+  section {
+    padding: 32px 0;
+  }
+  h2 {
+    font-size: 30px;
   }
   .ct h2 {
     font-size: 46px;
@@ -880,6 +813,9 @@ footer {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+.case {
+  transition: transform 0.18s;
 }
 .ph.loading {
   background: linear-gradient(120deg, var(--glass), var(--wash), var(--glass));
@@ -908,6 +844,7 @@ nav .btn svg {
   width: 15px;
 }
 [data-theme="light"] h1 span,
+[data-theme="light"] .big,
 [data-theme="light"] .sc {
   background-image: linear-gradient(108deg, #006192, #254cc5, #6033bb);
 }
@@ -949,7 +886,8 @@ nav:after {
 }
 @media (forced-colors: active) {
   h1 span,
-  .sc {
+  .sc,
+  .big {
     color: CanvasText !important;
   }
 }
@@ -1019,8 +957,7 @@ nav:after {
 }
 .has-cur,
 .has-cur a,
-.has-cur button,
-.has-cur summary {
+.has-cur button {
   cursor: none;
 }
 
@@ -1034,7 +971,8 @@ nav:after {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .pl,
   .a,
-  .deck {
+  .tile,
+  .case {
     transition:
       transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
       background 0.3s,
@@ -1048,11 +986,15 @@ nav:after {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px -10px var(--blue);
   }
+  .tile:hover,
   .pl:hover,
   .a:hover {
     transform: translateY(-4px);
   }
-  .deck:hover {
+  .tile:hover {
+    background: color-mix(in srgb, var(--bg), var(--blue) 14%);
+  }
+  .case:hover {
     transform: translateY(-3px);
     box-shadow: 0 18px 40px -28px var(--ink);
   }
