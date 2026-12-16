@@ -394,7 +394,6 @@ h2 {
 #caselist,
 .aw,
 .jr,
-.two,
 .hl,
 .rh {
   display: grid;
@@ -559,12 +558,35 @@ time,
 ul {
   padding-left: 20px;
 }
+#beyond .wrap {
+  display: grid;
+  gap: clamp(36px, 5vw, 64px);
+}
 .ls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 .ls li {
-  margin: 12px 0;
+  flex: 1 1 100%;
+}
+@media (min-width: 701px) {
+  .ls li {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
+@media (min-width: 1051px) {
+  .ls li {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+  /* Balance four remaining cards into two pairs instead of leaving one alone. */
+  .ls li:nth-child(3n + 1):nth-last-child(4),
+  .ls li:nth-child(3n + 1):nth-last-child(4) ~ li {
+    flex-basis: calc((100% - 16px) / 2);
+  }
 }
 .ct {
   text-align: center;
@@ -698,7 +720,6 @@ footer {
     margin-left: 10px;
   }
   .pillars,
-  .two,
   .rh {
     grid-template-columns: 1fr;
   }
